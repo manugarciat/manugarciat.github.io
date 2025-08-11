@@ -1,49 +1,35 @@
-// import { useState } from 'react'
-
-import './App.css'
-
-import {Canvas} from '@react-three/fiber'
-
+// eslint-disable-next-line no-unused-vars
+import React from 'react';
+import './App.css';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+// Importa los otros componentes a medida que los crees
+// import { About } from './components/About';
+// import { Projects } from './components/Projects';
+// import { Contact } from './components/Contact';
 
 function App() {
-    const botones =
-        [['Home', '/dashboard'],
-            ['Equipo', '/team'],
-            ['Projects', '/projects'],
-            ['Reports', '/reports']]
     return (
-        <>
-            <nav className="flex sm:justify-center space-x-4">
-                {botones.map(([title, url]) =>
-                    (<a href={url}
-                        className=" px-3 py-2 text-slate-700 font-medium hover:bg-slate-100 hover:text-slate-900 transition ease-out duration-1000">
-                            {title}</a>
-                    ))}
-            </nav>
+        // Usamos un div principal que contendrá toda la página
+        <div className="bg-white text-slate-800">
+            <Navbar />
+            <main>
+                <Hero />
+                {/* Aquí irás añadiendo las nuevas secciones */}
+                {/* <About /> */}
+                {/* <Projects /> */}
+                {/* <Contact /> */}
 
-            <div className="bg-amber-200 justify-center">
-
-                <Canvas>
-                    <ambientLight intensity={0.1}/>
-                    <directionalLight color="red" position={[0, 0, 5]} intensity={1}/>
-                    <mesh position={[0, 0, 0]} rotation={[-0.5, 0.1, 0]}>
-                        <boxGeometry args={[2, 2, 2]}/>
-                        <meshStandardMaterial/>
-                    </mesh>
-                </Canvas>
-            </div>
-
-            <div className="text-2xl p-8">
-                <h2><code>manugarciat.github.io</code></h2>
-            </div>
-            <h4>work in progress</h4>
-            <div className="card">
-                <p className="gris">
-                    <code> Manuel García Tornadú / Portfolio en construcción.</code>
-                </p>
-            </div>
-        </>
-    )
+                {/* Dejamos una sección temporal para el pie de página */}
+                <footer className="text-center p-8">
+                    <p className="text-slate-500">
+                        <code>Manuel García Tornadú / Portafolio en construcción.</code>
+                    </p>
+                    <h4>work in progress</h4>
+                </footer>
+            </main>
+        </div>
+    );
 }
 
-export default App
+export default App;
